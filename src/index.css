@@ -1,0 +1,318 @@
+:root {
+    --leaf-green-primary: #4CAF50;
+    --leaf-green-secondary: #8BC34A;
+    --leaf-green-dark: #2E7D32;
+    --leaf-bg: #F1F8E9;
+    --leaf-light: #DCEDC8;
+    --text-color: #1B5E20;
+    --input-bg: #FFFFFF;
+    --shadow-color: rgba(46, 125, 50, 0.15);
+
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    /* Rounded, cute font */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--leaf-bg);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    /* Align to top */
+    overflow-x: hidden;
+}
+
+#root {
+    width: 100%;
+    max-width: 800px;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.title-section {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--leaf-green-dark);
+    margin: 0;
+    text-shadow: 1px 1px 2px var(--leaf-light);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    margin-top: 0.5rem;
+}
+
+/* Logo Styles */
+.app-logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    animation: slideUp 0.6s ease-out;
+}
+
+.app-logo {
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.app-logo:hover {
+    transform: rotate(-5deg) scale(1.1);
+}
+
+.logo-text {
+    font-family: 'Fredoka', 'Nunito', cursive;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--leaf-green-dark);
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-top: -10px;
+    text-shadow: 2px 2px 0px var(--leaf-light);
+}
+
+/* Updated Ingredients List for Grid Layout */
+.ingredients-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    width: 100%;
+}
+
+.ingredient-input-container {
+    width: 100%;
+    transition: all 0.3s ease;
+    animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ingredient-input {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    /* Super rounded */
+    background-color: var(--input-bg);
+    box-shadow: 0 4px 10px var(--shadow-color);
+    font-size: 1.1rem;
+    color: var(--text-color);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.ingredient-input:focus {
+    border-color: var(--leaf-green-primary);
+    transform: scale(1.01);
+    box-shadow: 0 6px 15px var(--shadow-color);
+}
+
+.ingredient-input::placeholder {
+    color: #A5D6A7;
+}
+
+.add-ingredient-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: transparent;
+    border: 2px dashed var(--leaf-green-primary);
+    color: var(--leaf-green-dark);
+    padding: 0.8rem 1.5rem;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 1rem;
+    align-self: flex-start;
+    animation: fadeIn 0.5s ease;
+}
+
+.add-ingredient-btn:hover {
+    background-color: var(--leaf-light);
+    transform: translateY(-2px);
+}
+
+.add-ingredient-btn:active {
+    transform: translateY(0);
+}
+
+.plus-icon {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.leaf-decoration {
+    position: fixed;
+    color: var(--leaf-green-secondary);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Recipe Output Styles */
+.recipe-output-container {
+    width: 100%;
+    animation: slideUp 0.6s ease-out;
+}
+
+.recipe-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.recipe-subtitle {
+    color: var(--leaf-green-dark);
+    opacity: 0.8;
+    font-style: italic;
+}
+
+.recipe-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(76, 175, 80, 0.1);
+}
+
+.recipe-section {
+    margin-bottom: 2rem;
+}
+
+.recipe-section h3 {
+    color: var(--leaf-green-dark);
+    border-bottom: 2px dashed var(--leaf-light);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.recipe-list,
+.recipe-steps {
+    text-align: left;
+    padding-left: 1.5rem;
+    color: #444;
+    line-height: 1.6;
+}
+
+.recipe-list li {
+    margin-bottom: 0.5rem;
+}
+
+.recipe-steps li {
+    margin-bottom: 0.8rem;
+    padding-left: 0.5rem;
+}
+
+.tips-section {
+    background-color: #FFFDE7;
+    /* Light yellow for tips */
+    padding: 1.5rem;
+    border-radius: 15px;
+    border-left: 5px solid #FFD600;
+}
+
+.tips-section h3 {
+    border-bottom: none;
+    color: #F57F17;
+    margin-top: 0;
+}
+
+.restart-btn {
+    background-color: white;
+    color: var(--leaf-green-dark);
+    border: 2px solid var(--leaf-green-dark);
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.restart-btn:hover {
+    background-color: var(--leaf-green-dark);
+    color: white;
+    transform: scale(1.05);
+}
+
+.leaf-1 {
+    top: -20px;
+    left: -20px;
+    transform: rotate(45deg);
+    width: 150px;
+    height: 150px;
+}
+
+.leaf-2 {
+    bottom: -30px;
+    right: -30px;
+    transform: rotate(225deg);
+    width: 200px;
+    height: 200px;
+}
+
+.leaf-3 {
+    top: 20%;
+    right: -50px;
+    transform: rotate(-15deg);
+    width: 100px;
+    height: 100px;
+    opacity: 0.6;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Disabled State Styles */
+.ingredient-input:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+    opacity: 0.7;
+    box-shadow: none;
+}
+
+.add-ingredient-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: #ccc;
+    color: #999;
+    pointer-events: none;
+}
